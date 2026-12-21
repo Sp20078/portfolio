@@ -105,10 +105,10 @@ if (typed) {
 const counters = $$('[data-count]');
 if (counters.length) {
   const run = el => {
-    const end = +el.dataset.count;
-    if (reduce) { el.textContent = end; return; }
+    if (reduce) { el.textContent = +el.dataset.count; return; }
     const t0 = performance.now(), dur = 1400;
     const frame = t => {
+      const end = +el.dataset.count;
       const p = Math.min(1, (t - t0) / dur);
       el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3)));
       if (p < 1) requestAnimationFrame(frame);

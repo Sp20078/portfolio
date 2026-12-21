@@ -3,9 +3,10 @@ import { P1 } from './data-1.js';
 import { P2 } from './data-2.js';
 import { P3 } from './data-3.js';
 import { P4 } from './data-4.js';
+import { loadProjects } from './github.js';
 import { $, watch, tilt } from './ui.js';
 
-const PROJECTS = [...P1, ...P2, ...P3, ...P4];
+let PROJECTS = [...P1, ...P2, ...P3, ...P4];
 const COLORS = { Python: '#3572a5', TypeScript: '#3178c6', JavaScript: '#f1e05a', Dart: '#00b4ab', CSS: '#7c5cff', HTML: '#e34c26', Markdown: '#8b949e', Concept: '#f472b6', Empty: '#64748b' };
 const FILTERS = [['all', 'All'], ['python', 'Python'], ['ts', 'TypeScript'], ['js', 'JavaScript'], ['dart', 'Dart'], ['web', 'Web'], ['other', 'Other']];
 const state = { q: '', key: 'all', sort: 'recent' };
@@ -25,6 +26,7 @@ function filtered() {
     if (!q) return true;
     return [p.name, p.repo, p.tagline, p.desc, p.lang, ...(p.tags || []), ...(p.points || [])].join(' ').toLowerCase().includes(q);
   });
+  if (state.sort === 'recent') list = [...list].sort((a, b) => (b.pushed || '').localeCompare(a.pushed || ''));
   if (state.sort === 'stars') list = [...list].sort((a, b) => (b.stars || 0) - (a.stars || 0));
   if (state.sort === 'az') list = [...list].sort((a, b) => a.name.localeCompare(b.name));
   return list;
@@ -154,5 +156,36 @@ addEventListener('keydown', e => {
   else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
 });
 
+/* update the numbers that depend on the full list */
+function syncTotals() {
+  const total = PROJECTS.length;
+  const stars = PROJECTS.reduce((s, p) => s + (p.stars || 0), 0);
+  const langs = new Set(PROJECTS.map(p => p.lang).filter(l => l && !['Empty', 'Concept', 'Other', 'Markdown'].includes(l))).size;
+  const set = (sel, n) => {
+    const el = $(sel);
+    if (!el) return;
+    el.dataset.count = n;
+    el.textContent = n;
+  };
+  set('#hero-count', total);
+  set('#work-count', total);
+  set('#stat-projects', total);
+  set('#stat-stars', stars);
+  set('#stat-langs', langs);
+  const meta = document.querySelector('meta[name="description"]');
+  if (meta) meta.content = `Portfolio of byteforge (Sp20078): ${total} public projects across AI, data, security and the web.`;
+}
+
 buildChips();
 render();
+syncTotals();
+
+/* live GitHub data: new public repos show up here without editing any data file */
+loadProjects(PROJECTS)
+  .then(list => {
+    PROJECTS = list;
+    syncTotals();
+    buildChips();
+    render();
+  })
+  .catch(() => { /* GitHub is not reachable: keep the built-in list */ });
