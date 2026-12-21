@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>byteforge · Sp20078 — Projects &amp; Portfolio</title>
-<meta name="description" content="Portfolio of byteforge (Sp20078): 20 public projects across AI, data, security and the web.">
+<meta name="description" content="Portfolio of byteforge (Sp20078): 21 public projects across AI, data, security and the web.">
 <meta name="theme-color" content="#05060c">
 <meta property="og:title" content="byteforge · Sp20078 — Portfolio">
-<meta property="og:description" content="20 public projects across AI, data, security and the web.">
+<meta property="og:description" content="21 public projects across AI, data, security and the web.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070b18'/%3E%3Ctext x='32' y='46' font-size='42' text-anchor='middle' fill='%2322d3ee' font-family='Arial' font-weight='700'%3Eb%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,7 +40,7 @@
     <canvas id="net" aria-hidden="true"></canvas>
     <div class="wrap hero-inner">
       <div class="hero-copy">
-        <p class="pill"><span class="pulse"></span> Building in public · 20 public projects</p>
+        <p class="pill"><span class="pulse"></span> Building in public · <span id="hero-count">21</span> public projects</p>
         <h1>Hi, I'm <span class="grad">byteforge</span></h1>
         <p class="typed-line">I build <span id="typed" class="typed"></span><span class="caret" aria-hidden="true"></span></p>
         <p class="lede">Data → Intelligence → Impact. I work where AI, statistics and software meet — and I ship it. Learning fast. Executing faster.</p>
@@ -64,9 +64,9 @@
 
   <section class="stats" id="stats" aria-label="Highlights">
     <div class="wrap stats-grid">
-      <div class="stat reveal"><b data-count="20">20</b><span>public projects</span></div>
-      <div class="stat reveal"><b data-count="5">5</b><span>GitHub stars</span></div>
-      <div class="stat reveal"><b data-count="6">6</b><span>languages used</span></div>
+      <div class="stat reveal"><b id="stat-projects" data-count="21">21</b><span>public projects</span></div>
+      <div class="stat reveal"><b id="stat-stars" data-count="5">5</b><span>GitHub stars</span></div>
+      <div class="stat reveal"><b id="stat-langs" data-count="6">6</b><span>languages used</span></div>
       <div class="stat reveal"><b data-count="2025">2025</b><span>building since</span></div>
     </div>
   </section>
@@ -104,8 +104,8 @@
     <div class="wrap">
       <p class="eyebrow reveal">03 — Work</p>
       <div class="work-head">
-        <h2 class="reveal">All 20 projects.<br><span class="grad">Open one to go deeper.</span></h2>
-        <p class="reveal">Every public repository on my GitHub — no filters, no filler. Search, sort, or tap any card for the full story, stack and links.</p>
+        <h2 class="reveal">All <span id="work-count">21</span> projects.<br><span class="grad">Open one to go deeper.</span></h2>
+        <p class="reveal">Every public repository on my GitHub, loaded live from GitHub — no filters, no filler. New repos show up here by themselves. Search, sort, or tap any card for the full story, stack and links.</p>
       </div>
       <div class="controls reveal">
         <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search projects, tech or ideas…" autocomplete="off" aria-label="Search projects"></label>
@@ -116,7 +116,7 @@
         </select>
       </div>
       <div class="chips reveal" id="chips" role="group" aria-label="Filter by language"></div>
-      <p class="count reveal" id="count" aria-live="polite">Showing all 20 projects</p>
+      <p class="count reveal" id="count" aria-live="polite">Showing all 21 projects</p>
       <div class="grid-cards" id="grid"></div>
     </div>
   </section>

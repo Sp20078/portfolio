@@ -1,6 +1,23 @@
 // Public GitHub projects, part 1 of 4. Source: github.com/Sp20078
 export const P1 = [
   {
+    id: "portfolio",
+    name: "byteforge Portfolio",
+    repo: "portfolio",
+    lang: "CSS", key: "web",
+    tagline: "A fast, animated portfolio site that shows all my GitHub projects and loads new repos from GitHub by itself.",
+    desc: "The site you are looking at. It is built with plain HTML, CSS and JavaScript with no build step. It reads my public repositories from the GitHub API on each visit, so new projects appear without editing any file. It includes a particle network, 3D tilt cards, search and filters, and a detail window for every project.",
+    points: [
+      "Loads public GitHub repositories through the GitHub API",
+      "New repos get a card and detail window automatically",
+      "Search, language filters, sorting and detail windows",
+      "Particle network, scroll reveals, tilt cards and keyboard support"
+    ],
+    tags: ["HTML", "CSS", "JavaScript", "GitHub API", "Vercel"],
+    stars: 0, license: "MIT", updated: "Dec 2026",
+    live: "https://sp20078-portfolio.vercel.app"
+  },
+  {
     id: "contrast-checker",
     name: "Contrast Checker",
     repo: "contrast-checker",
