@@ -2,7 +2,7 @@
 
 The personal portfolio of **byteforge** (`Sp20078`). It introduces me and shows all 20 of my public GitHub repositories in detail.
 
-Live site: _added after the first Vercel deploy_.
+Live site: **https://sp20078-portfolio.vercel.app**
 
 ## What it does
 
@@ -38,6 +38,7 @@ python3 -m http.server 8080
 
 - Project data comes from the public repositories of `Sp20078` (December 2026).
 - The project repositories were not changed. This site only links to and describes them.
+- Hosted on Vercel, deployed from this repository.
 
 ## License
 
