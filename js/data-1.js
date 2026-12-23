@@ -72,16 +72,16 @@ export const P1 = [
     name: "Orbit — Personal Browser",
     repo: "Personal-browser",
     lang: "JavaScript", key: "js",
-    tagline: "A polished personal browser shell with tabs, command palette, focus mode and switchable accents.",
-    desc: "Orbit pairs a plain HTML, CSS and JavaScript interface with an optional Electron desktop runtime. It handles multi-tab browsing, quick links, recent activity, a command palette, focus mode, visual accents and DuckDuckGo-powered search.",
+    tagline: "A compact Brave-style personal browser with tabs, shields, search engine import and Chrome extension loading.",
+    desc: "Orbit is a lean personal browser with a compact dark window: a horizontal tab strip, one toolbar, a start page with search and top sites, history, bookmarks and settings. It imports extra search engines from OpenSearch XML, and the Electron desktop runtime blocks trackers, keeps page views isolated and loads unpacked Chrome extensions.",
     points: [
-      "Multi-tab controls and quick-launch cards",
-      "Command palette with Ctrl or Cmd + K",
-      "Nebula, Aurora and Solar accent themes",
-      "Electron runtime isolates remote pages and blocks popups"
+      "Compact Brave-style window with horizontal tabs and one toolbar",
+      "Import search engines from OpenSearch XML or a %s template",
+      "Orbit Shields block trackers and upgrade links to HTTPS",
+      "Electron runtime loads unpacked Chrome extensions and keeps them between restarts"
     ],
     tags: ["JavaScript", "Electron", "HTML", "CSS"],
-    stars: 0, license: "None", updated: "Oct 2026"
+    stars: 0, license: "None", updated: "Dec 2026"
   },
   {
     id: "shipcast",
